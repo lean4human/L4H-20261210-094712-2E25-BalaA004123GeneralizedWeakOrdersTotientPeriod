@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the Stirling row is zero and the j = 0 term gives a(1) = 1. The internal value at index zero is outside the target’s quantified tail.",
+      "clause": "offset_one_indexing",
+      "conclusion": "Lean evaluates both terms at the same offset-one indices as their counterparts in the manuscript and the OEIS entry.",
+      "definitions": "OFFSET gives 1,2 and the indexed SageMath definition uses Stirling row n − 1. Lean computes that row as the natural number n - 1.",
+      "dependencies": "This correspondence uses OEIS OFFSET and PROG, with natural subtraction and Finset.range in the Lean term definition.",
+      "hypotheses": "The eventual threshold N is at least one. Each input n used in the equality is at least N, and adding the natural totient preserves positivity.",
+      "nonvacuity": "For each finite threshold N at least one, every natural n from N onward lies in the source domain, including n = N.",
+      "quantifiers": "The OEIS sequence is indexed by positive integers. The target applies the term at every natural index above a positive threshold.",
+      "scope_and_credit": "The sequence label and its offset come from the OEIS entry. Peter Bala’s 2022 COMMENTS paragraph poses the periodicity claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the range has one member and S(0,0) = 1. The term at j = n − 1 is included at every positive n.",
+      "clause": "stirling_term_definition",
+      "conclusion": "Each summand is 2 to the j times j factorial times the second-kind Stirling number in row n − 1 and column j, giving the OEIS term.",
+      "definitions": "With r = n − 1, Finset.range (r + 1) enumerates exactly the required j. Nat.stirlingSecond r j, j.factorial and the integer power 2 ^ j supply the three factors.",
+      "dependencies": "OEIS PROG gives the already shifted SageMath formula. Mathlib supplies finite sums, natural factorial and second-kind Stirling numbers.",
+      "hypotheses": "Positive n makes n − 1 ordinary nonnegative subtraction. The definition uses integer arithmetic for all summands and for the sum.",
+      "nonvacuity": "At every valid index the range includes zero and the formula gives actual integer values, beginning with 1 and 2.",
+      "quantifiers": "For each integer index n at least one, the summation index j runs among the integers from zero through n − 1 inclusive.",
+      "scope_and_credit": "This is the OEIS A004123 term as specified by the PROG SageMath formula, which is credited there to Peter Luschny.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes modulus zero and includes m = 1, for which the residue ring has one element and the totient is one.",
+      "clause": "positive_modulus",
+      "conclusion": "For each admissible m the proposition then requires a threshold and the eventual congruence at that modulus.",
+      "definitions": "Positive natural numbers represent the positive integer moduli. The integer-valued sequence is reduced via its cast to ZMod m.",
+      "dependencies": "The constraint is given by the first sentence of the original conjecture. Lean uses order on natural numbers and the residue ring ZMod m.",
+      "hypotheses": "The premise 0 < m is the full modulus restriction stated by Bala. It admits prime and composite moduli and the unit modulus.",
+      "nonvacuity": "There are admissible moduli of all relevant kinds, including 1, the prime 7 from the source example, and the composite 4.",
+      "quantifiers": "Bala’s positive integer k is renamed m, and the Lean outer universal quantifier covers every natural m with 0 < m.",
+      "scope_and_credit": "The universal assertion for any positive modulus is the first paragraph of Peter Bala’s dated OEIS A004123 COMMENTS contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail includes its first index N. If the equality holds from index one, the target permits choosing N = 1.",
+      "clause": "eventual_onset",
+      "conclusion": "Lean requires a single threshold for the full tail at each modulus, and the displayed congruence applies at every index of that tail.",
+      "definitions": "An eventual period is a positive shift that preserves all terms from some index onward. Here the tail is the set of natural n with N ≤ n.",
+      "dependencies": "The eventual quantifier comes from the COMMENTS conjecture and the positive start comes from OFFSET. Lean uses order and existential quantification on naturals.",
+      "hypotheses": "The source sequence starts at one, so the threshold may be chosen at least one. The only further restriction on n is N ≤ n.",
+      "nonvacuity": "Every natural N has an infinite tail of indices, beginning at N itself, so the eventual condition requires actual residue comparisons.",
+      "quantifiers": "For every positive m, the existential N may depend on m. For that N the inner universal quantifier ranges over every n at least N.",
+      "scope_and_credit": "The onset is existential in Bala’s conjecture. For this A004123 statement the cited TrureTuring declaration separately supplies the sufficient explicit onset m + 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo one both residue classes agree and phi(1) = 1. For other moduli the conclusion permits any least positive eventual period dividing phi(m).",
+      "clause": "totient_shift_congruence",
+      "conclusion": "A least positive eventual period dividing phi gives the phi shift by iteration. Conversely, once the phi shift is a period, divide phi by the least positive eventual period. On a common tail the remainder also preserves residues, so minimality forces it to be zero.",
+      "definitions": "Nat.totient m is Euler’s phi of m in A000010. Equality of the two integer casts to ZMod m expresses congruence modulo that m.",
+      "dependencies": "The manuscript uses the OEIS A004123 term and the A000010 totient named by Bala. The target uses Mathlib natural totient and ZMod for their congruence expression.",
+      "hypotheses": "For m at least one the totient is positive. Both term indices in the congruence lie in the offset-one sequence because n is at least N.",
+      "nonvacuity": "For each positive modulus, the target compares two specified terms at distinct indices on an infinite tail. The universally quantified moduli include composite cases.",
+      "quantifiers": "The target orders the quantifiers as every positive modulus, then some positive threshold, then every index in the resulting tail.",
+      "scope_and_credit": "Peter Bala proposed the A004123 assertion in 2022. The cited TrureTuring declaration proves its full positive direction. The general generating-function conjecture and the continued-fraction conjecture have their own source locations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4514383a31b7b21e63ecb28586261b1b0ffd13d6ad28f9ab590caf8ab01bf73",
+  "repository": "lean4human/L4H-20261210-094712-2E25-BalaA004123GeneralizedWeakOrdersTotientPeriod",
+  "reviewer_operation": "site-review-SovF9ggsTFSahJ9_4UxG9uz_U7xoN9lnnUQaTONPbJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first COMMENTS paragraph specifies the A004123 sequence, an arbitrary positive modulus, and eventual periodicity with period dividing its Euler totient. OFFSET and the SageMath formula in PROG determine the indexing and exact term. The five anchored clauses cover the offset, finite sum, modulus, eventual quantifiers, and equivalent totient-shift congruence. The modulo-7 calculation illustrates the conjecture. The next COMMENTS paragraph and the Stieltjes formula each state a separately located conjecture.",
+  "source_digest": "27c7a7a6679d1f6fec7098aa541dfe2a7f90e7da68f1b61a406f9a90b11f2c26",
+  "target_id": "proposition"
+}
