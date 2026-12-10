@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094712-2E25-BalaA004123GeneralizedWeakOrdersTotientPeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the number of generalized weak orders on $n$ points, as indexed in OEIS A004123 for $n\\ge 1$. With $S(r,j)$ denoting the Stirling number of the second kind, the entry gives the formula\n$$\na(n)=\\sum_{j=0}^{n-1} 2^j\\,j!\\,S(n-1,j).\n$$\nBala conjectured that for every positive integer $m$, the sequence reduced modulo $m$ is eventually periodic and its least eventual period divides Euler’s totient $\\varphi(m)$. Equivalently, for every $m\\ge 1$, there exists $N\\ge 1$ such that for every $n\\ge N$,\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}.\n$$",
+          "title": "Bala’s Euler totient period conjecture for generalized weak orders (OEIS A004123)",
+          "value": "The conjecture gives a single bound in terms of the modulus on the eventual cycle length of this counting sequence, including for composite moduli."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 $n$ 个点上的广义弱序数目，按 OEIS A004123 的编号从 $n=1$ 起算。记 $S(r,j)$ 为第二类斯特林数，条目给出的公式为\n$$\na(n)=\\sum_{j=0}^{n-1} 2^j\\,j!\\,S(n-1,j).\n$$\n巴拉猜想，对每个正整数 $m$，将数列逐项对 $m$ 取模后，所得数列最终呈周期性，且最小最终周期整除欧拉函数值 $\\varphi(m)$。等价地，对每个 $m\\ge 1$，存在 $N\\ge 1$，使得对所有 $n\\ge N$ 都有\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}.\n$$",
+          "title": "巴拉关于广义弱序计数的欧拉函数周期猜想（OEIS A004123）",
+          "value": "这条猜想用模数的欧拉函数统一约束该计数数列的最终周期长度，也适用于合数模数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A004123, COMMENTS, first paragraph of Peter Bala’s 8 July 2022 contribution, beginning “Conjecture: Let k be a positive integer.”",
+        "path": "README.md",
+        "prior_credit": "Peter Bala proposed the conjecture on 8 July 2022. The cited TrureTuring declaration proves that the shift by Euler’s totient preserves every term modulo a positive integer m from index m + 1 onward.",
+        "revision": "1b24f382b3b435576fd50d4dfc6fa479a212f88c",
+        "sha256": "27c7a7a6679d1f6fec7098aa541dfe2a7f90e7da68f1b61a406f9a90b11f2c26"
+      },
+      "state": "preparing",
+      "target_digest": "9ea3cade17794dda934369777f5726bab3fde793bbbe98638fd05258c9d64988"
+    }
+  }
 }
