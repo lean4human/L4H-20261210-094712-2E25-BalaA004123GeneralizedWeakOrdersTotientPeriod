@@ -24,6 +24,30 @@
           "value": "这条猜想用模数的欧拉函数统一约束该计数数列的最终周期长度，也适用于合数模数。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive indexing starts with the row-zero value a(1) = 1. The unit modulus is included and has a singleton residue ring. The equality is required at n = N and thereafter.",
+        "correspondence": {
+          "conclusion": "The residue classes of a(n + phi(m)) and a(n) are equal from the chosen threshold onward, for every positive modulus m.",
+          "correspondence": "Nat.totient and casts to ZMod m give the positive totient shift and the source congruence. By iterating the least eventual period or using division with remainder, this shift condition is equivalent to divisibility of the totient by the least positive eventual period.",
+          "definitions": "OEIS OFFSET and the SageMath entry in PROG fix the positive indexing and the finite second-kind Stirling sum with row n − 1, coefficient 2 to the j and multiplier j factorial.",
+          "hypotheses": "The modulus is a positive natural number. The eventual start is at least one to respect the OEIS indexing, and the index ranges over the full resulting tail.",
+          "reviewer": "site-review-SovF9ggsTFSahJ9_4UxG9uz_U7xoN9lnnUQaTONPbJ8",
+          "scope": "The frozen target covers the entire first COMMENTS paragraph’s A004123 assertion. The modulo-7 example illustrates it. The general exponential-generating-function claim and the Stieltjes continued fraction are separate conjectures.",
+          "source_statement": "Peter Bala’s first COMMENTS paragraph in OEIS A004123 asks whether, for every positive modulus, the A004123 residues are eventually periodic with period dividing Euler’s totient of the modulus."
+        },
+        "dependencies": "OEIS A004123 supplies the conjecture and its sequence formula, while the target depends on Mathlib finite sums, factorial, second-kind Stirling numbers, totient, and ZMod. The citation proof uses the fixed TrureTuring declaration.",
+        "domains": "Lean uses natural numbers for the modulus, onset, and indices, with m > 0 and n ≥ N ≥ 1. The sequence takes integer values before reduction to ZMod m.",
+        "evidence": {
+          "audit_sha256": "f3d446e4e8390a7770f331a543fefba55023347a2ff531855508e7ae5ca96b52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4514383a31b7b21e63ecb28586261b1b0ffd13d6ad28f9ab590caf8ab01bf73"
+        },
+        "nonvacuity": "Positive moduli include 1, primes, and composites, and every witness N requires the equality for the infinite set of indices starting at N.",
+        "preparer": "site-publication-1b24f382b3b435576fd50d4dfc6fa479a212f88c",
+        "reviewer": "site-review-SovF9ggsTFSahJ9_4UxG9uz_U7xoN9lnnUQaTONPbJ8",
+        "source_sha256": "27c7a7a6679d1f6fec7098aa541dfe2a7f90e7da68f1b61a406f9a90b11f2c26",
+        "target_digest": "9ea3cade17794dda934369777f5726bab3fde793bbbe98638fd05258c9d64988"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "1b24f382b3b435576fd50d4dfc6fa479a212f88c",
         "sha256": "27c7a7a6679d1f6fec7098aa541dfe2a7f90e7da68f1b61a406f9a90b11f2c26"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ea3cade17794dda934369777f5726bab3fde793bbbe98638fd05258c9d64988"
     }
   }

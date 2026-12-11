@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "as indexed in OEIS A004123 for $n\\ge 1$.",
+      "id": "offset_one_indexing",
+      "lean_fragment": "def a004123Term (n : ℕ) : ℤ :=\n  let r := n - 1\n  ∑ j ∈ Finset.range (r + 1), (2 : ℤ) ^ j * (j.factorial : ℤ) * (Nat.stirlingSecond r j : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $S(r,j)$ denoting the Stirling number of the second kind, the entry gives the formula\n$$\na(n)=\\sum_{j=0}^{n-1} 2^j\\,j!\\,S(n-1,j).\n$$",
+      "id": "stirling_term_definition",
+      "lean_fragment": "def a004123Term (n : ℕ) : ℤ :=\n  let r := n - 1\n  ∑ j ∈ Finset.range (r + 1), (2 : ℤ) ^ j * (j.factorial : ℤ) * (Nat.stirlingSecond r j : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The modulus $m$ is any positive integer.",
+      "id": "positive_modulus",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists $N\\ge 1$ such that for every $n\\ge N$,",
+      "id": "eventual_onset",
+      "lean_fragment": "    ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala conjectured that for every positive integer $m$, the sequence reduced modulo $m$ is eventually periodic and its least eventual period divides Euler’s totient $\\varphi(m)$. Equivalently, for every $m\\ge 1$, there exists $N\\ge 1$ such that for every $n\\ge N$,\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}.\n$$",
+      "id": "totient_shift_congruence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        (a004123Term (n + Nat.totient m) : ZMod m) = (a004123Term n : ZMod m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b24f382b3b435576fd50d4dfc6fa479a212f88c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the offset-one Stirling sum and expresses eventual periodicity as equality of residues after a shift by Euler’s totient.",
+      "credit": "Peter Bala proposed the conjecture in the OEIS A004123 comment dated 8 July 2022. The cited fixed TrureTuring declaration gives a formal proof with onset m + 1.",
+      "motivation": "The claim gives a bound determined by the modulus on the eventual cycle of generalized weak-order counts, including for composite moduli.",
+      "statement": "Let $a(n)$ be the number of generalized weak orders on $n$ points, as indexed in OEIS A004123 for $n\\ge 1$. With $S(r,j)$ denoting the Stirling number of the second kind, the entry gives the formula\n$$\na(n)=\\sum_{j=0}^{n-1} 2^j\\,j!\\,S(n-1,j).\n$$\nBala conjectured that for every positive integer $m$, the sequence reduced modulo $m$ is eventually periodic and its least eventual period divides Euler’s totient $\\varphi(m)$. Equivalently, for every $m\\ge 1$, there exists $N\\ge 1$ such that for every $n\\ge N$,\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}.\n$$",
+      "title": "Bala’s Euler totient period conjecture for generalized weak orders (OEIS A004123)"
+    },
+    "zh": {
+      "contribution": "Lean 目标以从下标一开始的第二类斯特林数有限和表示该数列，并用剩余类等式表达欧拉函数值给出的最终周期。",
+      "credit": "Peter Bala 于 2022 年 7 月 8 日在 OEIS A004123 评论栏提出猜想。引用的 TrureTuring 固定声明给出从 m + 1 起成立的形式化证明。",
+      "motivation": "这条猜想用模数的欧拉函数约束广义弱序计数的最小最终周期，也覆盖合数模数。",
+      "statement": "设 $a(n)$ 为 $n$ 个点上的广义弱序数目，按 OEIS A004123 的编号从 $n=1$ 起算。记 $S(r,j)$ 为第二类斯特林数，条目给出的公式为\n$$\na(n)=\\sum_{j=0}^{n-1} 2^j\\,j!\\,S(n-1,j).\n$$\n巴拉猜想，对每个正整数 $m$，将数列逐项对 $m$ 取模后，所得数列最终呈周期性，且最小最终周期整除欧拉函数值 $\\varphi(m)$。等价地，对每个 $m\\ge 1$，存在 $N\\ge 1$，使得对所有 $n\\ge N$ 都有\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}.\n$$",
+      "title": "巴拉关于广义弱序计数的欧拉函数周期猜想（OEIS A004123）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094712-2E25-BalaA004123GeneralizedWeakOrdersTotientPeriod",
+  "review_scope": {
+    "boundary_cases": "The positive indexing starts with the row-zero value a(1) = 1. The unit modulus is included and has a singleton residue ring. The equality is required at n = N and thereafter.",
+    "correspondence": {
+      "conclusion": "The residue classes of a(n + phi(m)) and a(n) are equal from the chosen threshold onward, for every positive modulus m.",
+      "correspondence": "Nat.totient and casts to ZMod m give the positive totient shift and the source congruence. By iterating the least eventual period or using division with remainder, this shift condition is equivalent to divisibility of the totient by the least positive eventual period.",
+      "definitions": "OEIS OFFSET and the SageMath entry in PROG fix the positive indexing and the finite second-kind Stirling sum with row n − 1, coefficient 2 to the j and multiplier j factorial.",
+      "hypotheses": "The modulus is a positive natural number. The eventual start is at least one to respect the OEIS indexing, and the index ranges over the full resulting tail.",
+      "reviewer": "site-review-SovF9ggsTFSahJ9_4UxG9uz_U7xoN9lnnUQaTONPbJ8",
+      "scope": "The frozen target covers the entire first COMMENTS paragraph’s A004123 assertion. The modulo-7 example illustrates it. The general exponential-generating-function claim and the Stieltjes continued fraction are separate conjectures.",
+      "source_statement": "Peter Bala’s first COMMENTS paragraph in OEIS A004123 asks whether, for every positive modulus, the A004123 residues are eventually periodic with period dividing Euler’s totient of the modulus."
+    },
+    "dependencies": "OEIS A004123 supplies the conjecture and its sequence formula, while the target depends on Mathlib finite sums, factorial, second-kind Stirling numbers, totient, and ZMod. The citation proof uses the fixed TrureTuring declaration.",
+    "domains": "Lean uses natural numbers for the modulus, onset, and indices, with m > 0 and n ≥ N ≥ 1. The sequence takes integer values before reduction to ZMod m.",
+    "nonvacuity": "Positive moduli include 1, primes, and composites, and every witness N requires the equality for the infinite set of indices starting at N.",
+    "preparer": "site-publication-1b24f382b3b435576fd50d4dfc6fa479a212f88c",
+    "reviewer": "site-review-SovF9ggsTFSahJ9_4UxG9uz_U7xoN9lnnUQaTONPbJ8",
+    "source_sha256": "27c7a7a6679d1f6fec7098aa541dfe2a7f90e7da68f1b61a406f9a90b11f2c26",
+    "target_digest": "9ea3cade17794dda934369777f5726bab3fde793bbbe98638fd05258c9d64988"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A004123, COMMENTS, first paragraph of Peter Bala’s 8 July 2022 contribution, beginning “Conjecture: Let k be a positive integer.”",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the conjecture on 8 July 2022. The cited TrureTuring declaration proves that the shift by Euler’s totient preserves every term modulo a positive integer m from index m + 1 onward.",
+    "revision": "1b24f382b3b435576fd50d4dfc6fa479a212f88c",
+    "sha256": "27c7a7a6679d1f6fec7098aa541dfe2a7f90e7da68f1b61a406f9a90b11f2c26"
+  },
+  "source_digest": "27c7a7a6679d1f6fec7098aa541dfe2a7f90e7da68f1b61a406f9a90b11f2c26",
+  "sources": {
+    "README.md": {
+      "sha256": "27c7a7a6679d1f6fec7098aa541dfe2a7f90e7da68f1b61a406f9a90b11f2c26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef a004123Term (n : ℕ) : ℤ :=\n  let r := n - 1\n  ∑ j ∈ Finset.range (r + 1), (2 : ℤ) ^ j * (j.factorial : ℤ) * (Nat.stirlingSecond r j : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        (a004123Term (n + Nat.totient m) : ZMod m) = (a004123Term n : ZMod m)\n",
+    "state": "preparing",
+    "target_digest": "9ea3cade17794dda934369777f5726bab3fde793bbbe98638fd05258c9d64988"
+  },
+  "target_id": "proposition"
+}
